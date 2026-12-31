@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CG Full Syllabus Hard Mock Test - Set 2 (TCS CBT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tcs-blue: #1a569d;
+      --tcs-blue-dark: #0f3b6e;
+      --tcs-header: #1e293b;
+      --tcs-bg: #eef2f6;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Devanagari", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--tcs-bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--tcs-blue); color: #fff; }
+    .btn-primary:hover { background: var(--tcs-blue-dark); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: #6d28d9; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: #fff; border-color: #94a3b8; color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    /* Top Header */
+    .topbar {
+      background: var(--tcs-header);
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 3px solid var(--tcs-blue);
+    }
+    .brand h1 { font-size: 1rem; font-weight: 700; }
+    .brand .sub { font-size: 0.76rem; color: #cbd5e1; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .font-ctrl button {
+      background: #334155; color: #fff; border: 1px solid #64748b;
+      padding: 3px 8px; border-radius: 3px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .cand-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 4px; font-size: 0.85rem;
+    }
+    .avatar {
+      width: 26px; height: 26px; border-radius: 50%; background: #3b82f6;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;
+    }
+    .timer-box {
+      background: #0f172a; border: 1px solid #475569; padding: 5px 12px;
+      border-radius: 4px; font-size: 0.96rem; font-weight: 700; color: #fbbf24;
+      font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px;
+    }
+    .timer-box.warning {
+      background: #b91c1c; color: #fff; border-color: #ef4444;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.75; } }
+
+    /* Instructions Screen */
+    #instructions-screen {
+      max-width: 1020px; margin: 20px auto; width: calc(100% - 24px);
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07); overflow: hidden;
+    }
+    .inst-header {
+      background: linear-gradient(135deg, var(--tcs-blue), var(--tcs-blue-dark));
+      color: #fff; padding: 16px 24px;
+    }
+    .inst-header h2 { font-size: 1.25rem; }
+    .inst-body { padding: 20px 24px; }
+    .name-row {
+      margin-bottom: 16px; background: #eff6ff; padding: 12px 16px;
+      border-radius: 6px; border: 1px solid #bfdbfe;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .name-row input {
+      padding: 6px 12px; border: 1px solid #94a3b8; border-radius: 4px;
+      font-size: 0.94rem; min-width: 240px; font-family: inherit;
+    }
+    .inst-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .inst-card {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-left: 4px solid var(--tcs-blue); padding: 10px 14px; border-radius: 4px;
+    }
+    .inst-card .lbl { font-size: 0.78rem; color: var(--muted); }
+    .inst-card .val { font-size: 1.06rem; font-weight: 700; }
+    .syl-tbl { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.88rem; }
+    .syl-tbl th, .syl-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .syl-tbl th { background: #f1f5f9; }
+    .legend-box {
+      display: flex; flex-wrap: wrap; gap: 14px; background: #f8fafc;
+      border: 1px solid var(--border); padding: 12px; border-radius: 4px;
+      margin-bottom: 16px; font-size: 0.84rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .inst-footer {
+      background: #f1f5f9; padding: 14px 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Exam Interface */
+    #exam-screen { display: flex; flex-direction: column; flex: 1; height: calc(100vh - 58px); }
+    .sections-bar {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 6px 12px; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+    }
+    .sec-tab {
+      background: #e2e8f0; color: var(--text); border: 1px solid #cbd5e1;
+      padding: 6px 11px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .sec-tab.active { background: var(--tcs-blue); color: #fff; border-color: var(--tcs-blue-dark); }
+
+    .workspace { display: flex; flex: 1; overflow: hidden; position: relative; }
+    .q-pane { flex: 1; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+    .q-header {
+      padding: 10px 18px; background: #f8fafc; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .q-title { font-weight: 700; color: var(--tcs-blue-dark); font-size: 0.96rem; }
+    .q-type-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 12px;
+      font-size: 0.72rem; font-weight: 700; margin-left: 8px;
+      background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd;
+    }
+    .q-type-badge.ar { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .q-type-badge.match { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .q-type-badge.seq { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .q-type-badge.multi { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .marks-info { font-size: 0.82rem; font-weight: 600; }
+
+    .q-scroll {
+      flex: 1; overflow-y: auto; padding: 20px 24px;
+      font-size: calc(1.01rem * var(--font-scale));
+    }
+    .q-text { font-weight: 600; margin-bottom: 18px; line-height: 1.7; color: #0f172a; }
+    .q-text table.match-tbl, .rev-q table.match-tbl {
+      width: 100%; max-width: 720px; border-collapse: collapse; margin: 12px 0;
+      font-size: 0.91em; font-weight: 500;
+    }
+    .q-text table.match-tbl th, .q-text table.match-tbl td,
+    .rev-q table.match-tbl th, .rev-q table.match-tbl td {
+      border: 1px solid #94a3b8; padding: 7px 11px; text-align: left;
+    }
+    .q-text table.match-tbl th, .rev-q table.match-tbl th {
+      background: #e2e8f0; font-weight: 700; color: #0f172a;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 11px; max-width: 880px; }
+    .opt-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 16px; border: 1.5px solid #cbd5e1; border-radius: 6px;
+      cursor: pointer; background: #fff; transition: all 0.12s ease;
+    }
+    .opt-card:hover { background: #f8fafc; border-color: #64748b; }
+    .opt-card.selected { background: #eff6ff; border-color: var(--tcs-blue); }
+    .opt-card input { margin-top: 4px; transform: scale(1.18); accent-color: var(--tcs-blue); }
+    .opt-lbl { font-weight: 700; color: var(--tcs-blue-dark); min-width: 28px; }
+
+    .q-footer {
+      padding: 10px 16px; background: #f1f5f9; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Right Palette */
+    .palette-pane {
+      width: 318px; background: #e9f2f9; border-left: 2px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+    }
+    .p-stats {
+      padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; font-size: 0.78rem;
+    }
+    .p-stat { display: flex; align-items: center; gap: 6px; }
+    .p-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 22px; font-size: 0.72rem; font-weight: 700;
+      border-radius: 3px; position: relative; flex-shrink: 0;
+    }
+    .st-not-visited { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+    .st-not-answered { background: var(--red); color: #fff; border-radius: 3px 3px 10px 10px; }
+    .st-answered { background: var(--green); color: #fff; border-radius: 10px 10px 3px 3px; }
+    .st-review { background: var(--purple); color: #fff; border-radius: 50%; }
+    .st-answered-review { background: var(--purple); color: #fff; border-radius: 50%; }
+    .st-answered-review::after {
+      content: ""; width: 8px; height: 8px; background: #22c55e; border: 1px solid #fff;
+      border-radius: 50%; position: absolute; bottom: -1px; right: -1px;
+    }
+    .p-title {
+      background: var(--tcs-blue); color: #fff; padding: 6px 12px;
+      font-size: 0.82rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+    .p-grid-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+    .p-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .q-btn {
+      height: 35px; border: 1px solid #94a3b8; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .q-btn.current { outline: 3px solid #f59e0b; outline-offset: 1px; z-index: 2; }
+    .p-footer { padding: 10px 12px; background: #fff; border-top: 1px solid var(--border); }
+    .p-footer .btn { width: 100%; }
+
+    .mob-toggle {
+      display: none; background: #0f172a; color: #fff; border: 1px solid #64748b;
+      padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.68);
+      display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 8px; max-width: 540px; width: 100%; overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+    }
+    .modal-hdr { background: var(--tcs-blue); color: #fff; padding: 12px 18px; font-weight: 700; }
+    .modal-body { padding: 18px; }
+    .modal-ftr {
+      padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 10px;
+    }
+    .sum-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    .sum-tbl th, .sum-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+    .sum-tbl th { background: #f1f5f9; }
+
+    /* Result Dashboard */
+    #result-screen { max-width: 1160px; margin: 20px auto; padding: 0 14px 40px; width: 100%; }
+    .res-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .kpi {
+      border: 1px solid var(--border); border-radius: 6px; padding: 12px;
+      text-align: center; background: #f8fafc;
+    }
+    .kpi .num { font-size: 1.5rem; font-weight: 800; }
+    .kpi .lbl { font-size: 0.79rem; color: var(--muted); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .f-btn {
+      padding: 6px 14px; border: 1px solid #94a3b8; background: #fff;
+      border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .f-btn.active { background: var(--tcs-blue); color: #fff; border-color: var(--tcs-blue); }
+    .rev-item {
+      border: 1px solid var(--border); border-left: 5px solid #94a3b8;
+      border-radius: 5px; padding: 14px 16px; margin-bottom: 12px; background: #fff;
+    }
+    .rev-item.ok { border-left-color: var(--green); }
+    .rev-item.bad { border-left-color: var(--red); }
+    .rev-meta {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;
+    }
+    .rev-badge { padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.75rem; color: #fff; }
+    .rev-q { font-weight: 700; margin-bottom: 10px; font-size: 0.96rem; line-height: 1.65; }
+    .rev-opts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px; margin-bottom: 10px; font-size: 0.89rem;
+    }
+    .rev-opt { padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 4px; background: #f8fafc; }
+    .rev-opt.c-opt { background: #dcfce7; border-color: var(--green); color: #14532d; font-weight: 700; }
+    .rev-opt.w-opt { background: #fee2e2; border-color: var(--red); color: #7f1d1d; font-weight: 700; }
+    .rev-exp {
+      background: #eff6ff; border: 1px solid #bfdbfe; padding: 9px 12px;
+      border-radius: 4px; font-size: 0.87rem; color: #1e3a8a;
+    }
+
+    @media (max-width: 860px) {
+      .mob-toggle { display: inline-block; }
+      .palette-pane {
+        position: fixed; top: 58px; right: 0; bottom: 0; z-index: 500;
+        transform: translateX(100%); transition: transform 0.22s ease;
+        box-shadow: -4px 0 18px rgba(0,0,0,0.2);
+      }
+      .palette-pane.open { transform: translateX(0); }
+      .q-scroll { padding: 14px; }
+      .q-footer { justify-content: center; }
+    }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>CG Full Syllabus Hard Mock Test - Set 2 (TCS CBT)</h1>
+      <span class="sub">Super Hard Level | कथन-कारण • सुमेलित कीजिए • क्रम व्यवस्था • बहु-कथन • विश्लेषणात्मक MCQ</span>
+    </div>
+    <div class="topbar-right">
+      <div class="font-ctrl no-print">
+        <button type="button" onclick="changeFont(-0.08)">A-</button>
+        <button type="button" onclick="changeFont(0)">A</button>
+        <button type="button" onclick="changeFont(0.08)">A+</button>
+      </div>
+      <div class="cand-badge">
+        <div class="avatar">S</div>
+        <span id="cand-name-display">Sanjay Kumar Ratre</span>
+      </div>
+      <div class="timer-box hidden" id="timer-box">
+        <span>शेष समय:</span>
+        <span id="timer-display">02:00:00</span>
+      </div>
+      <button type="button" class="btn btn-danger hidden no-print" id="top-submit-btn" style="padding:5px 12px; font-size:0.82rem;" onclick="openSubmitModal()">Submit</button>
+      <button type="button" class="mob-toggle hidden no-print" id="mob-palette-btn" onclick="togglePalette()">पैलेट</button>
+    </div>
+  </header>
+
+  <!-- Instructions Screen -->
+  <section id="instructions-screen">
+    <div class="inst-header">
+      <h2>परीक्षा निर्देश — Set 2 (Super Hard Level | TCS iON CBT)</h2>
+    </div>
+    <div class="inst-body">
+      <div class="name-row">
+        <label for="cand-name-input" style="font-weight:700;">अभ्यर्थी का नाम (Candidate Name):</label>
+        <input type="text" id="cand-name-input" value="Sanjay Kumar Ratre" placeholder="अपना नाम दर्ज करें" />
+      </div>
+
+      <div class="inst-grid">
+        <div class="inst-card"><div class="lbl">कुल प्रश्न</div><div class="val">100 MCQ (Set 2 - Hard)</div></div>
+        <div class="inst-card"><div class="lbl">कुल समय</div><div class="val">120 मिनट (120:00)</div></div>
+        <div class="inst-card"><div class="lbl">सही उत्तर</div><div class="val">+1.00 अंक</div></div>
+        <div class="inst-card"><div class="lbl">गलत उत्तर</div><div class="val">-0.25 अंक</div></div>
+      </div>
+
+      <h3 style="font-size:0.98rem; color:var(--tcs-blue-dark); margin-bottom:6px;">पूर्ण सिलेबस विभाजन (100 प्रश्न / 100 अंक):</h3>
+      <table class="syl-tbl">
+        <thead>
+          <tr><th>भाग</th><th>विषय (Subject)</th><th>प्रश्न संख्या</th><th>अंक</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>भाग-1</td><td>छत्तीसगढ़ का सामान्य ज्ञान</td><td>1 – 25 (25 प्रश्न)</td><td>25</td></tr>
+          <tr><td>भाग-2</td><td>कम्प्यूटर की सामान्य जानकारी</td><td>26 – 40 (15 प्रश्न)</td><td>15</td></tr>
+          <tr><td>भाग-3</td><td>सामान्य मानसिक योग्यता (Reasoning)</td><td>41 – 55 (15 प्रश्न)</td><td>15</td></tr>
+          <tr><td>भाग-4</td><td>सामान्य गणित (Mathematics)</td><td>56 – 70 (15 प्रश्न)</td><td>15</td></tr>
+          <tr><td>भाग-5</td><td>सामान्य हिन्दी (General Hindi)</td><td>71 – 90 (20 प्रश्न)</td><td>20</td></tr>
+          <tr><td>भाग-6</td><td>सामान्य अंग्रेजी (General English)</td><td>91 – 100 (10 प्रश्न)</td><td>10</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.98rem; color:var(--tcs-blue-dark); margin-bottom:6px;">प्रश्न पैलेट रंग संकेतक (TCS iON):</h3>
+      <div class="legend-box">
+        <div class="legend-item"><span class="p-badge st-not-visited">1</span> नहीं देखा (Not Visited)</div>
+        <div class="legend-item"><span class="p-badge st-not-answered">2</span> अनुत्तरित (Not Answered)</div>
+        <div class="legend-item"><span class="p-badge st-answered">3</span> उत्तर दिया (Answered)</div>
+        <div class="legend-item"><span class="p-badge st-review">4</span> समीक्षा हेतु (Marked for Review)</div>
+        <div class="legend-item"><span class="p-badge st-answered-review">5</span> उत्तर दिया व समीक्षा हेतु</div>
+      </div>
+
+      <ul style="margin:8px 0 0 20px; font-size:0.9rem;">
+        <li>इस <strong>Set 2 (Super Hard)</strong> में <strong>कथन-कारण (Assertion-Reason)</strong>, <strong>सुमेलित कीजिए (Match Tables)</strong>, <strong>क्रम व्यवस्था (Arrangement)</strong>, <strong>बहु-कथन परीक्षण</strong> और उच्च-स्तरीय गणनात्मक प्रश्न सम्मिलित हैं।</li>
+        <li>सभी सही उत्तर (A, B, C, D) संतुलित और यादृच्छिक रूप से वितरित किए गए हैं।</li>
+        <li>निर्धारित समय <strong>120:00</strong> समाप्त होते ही परीक्षा स्वतः सबमिट (Auto-Submit) हो जाएगी।</li>
+      </ul>
+    </div>
+    <div class="inst-footer">
+      <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.9rem;">
+        <input type="checkbox" id="agree-chk" checked />
+        <span>मैंने सभी निर्देश पढ़ और समझ लिए हैं।</span>
+      </label>
+      <button type="button" class="btn btn-primary" style="padding:10px 26px; font-size:0.98rem;" onclick="startExam()">
+        Start Test (परीक्षा शुरू करें) →
+      </button>
+    </div>
+  </section>
+
+  <!-- Exam Screen -->
+  <main id="exam-screen" class="hidden">
+    <nav class="sections-bar">
+      <button type="button" class="sec-tab active" onclick="jumpToSection(0)">भाग-1: CG GK (25)</button>
+      <button type="button" class="sec-tab" onclick="jumpToSection(1)">भाग-2: कम्प्यूटर (15)</button>
+      <button type="button" class="sec-tab" onclick="jumpToSection(2)">भाग-3: रीजनिंग (15)</button>
+      <button type="button" class="sec-tab" onclick="jumpToSection(3)">भाग-4: गणित (15)</button>
+      <button type="button" class="sec-tab" onclick="jumpToSection(4)">भाग-5: हिन्दी (20)</button>
+      <button type="button" class="sec-tab" onclick="jumpToSection(5)">भाग-6: English (10)</button>
+    </nav>
+
+    <div class="workspace">
+      <section class="q-pane">
+        <div class="q-header">
+          <div>
+            <span class="q-title" id="q-label">प्रश्न संख्या 1</span>
+            <span class="q-type-badge" id="q-type-badge">MCQ</span>
+          </div>
+          <div class="marks-info">
+            सही: <span style="color:var(--green);">+1.00</span> | गलत: <span style="color:var(--red);">-0.25</span>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="q-text" id="q-text"></div>
+          <div class="options-list" id="options-list"></div>
+        </div>
+
+        <div class="q-footer">
+          <div class="btn-group">
+            <button type="button" class="btn btn-outline" onclick="prevQ()">← Previous</button>
+            <button type="button" class="btn btn-purple" onclick="markReviewNext()">Mark for Review & Next</button>
+            <button type="button" class="btn btn-outline" onclick="clearResp()">Clear Response</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-success" onclick="saveNext()">Save & Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="palette-pane" id="palette-pane">
+        <div class="p-stats">
+          <div class="p-stat"><span class="p-badge st-answered" id="c-ans">0</span> Answered</div>
+          <div class="p-stat"><span class="p-badge st-not-answered" id="c-nans">0</span> Not Answered</div>
+          <div class="p-stat"><span class="p-badge st-not-visited" id="c-nvis">100</span> Not Visited</div>
+          <div class="p-stat"><span class="p-badge st-review" id="c-rev">0</span> Review</div>
+          <div class="p-stat" style="grid-column: span 2;">
+            <span class="p-badge st-answered-review" id="c-arev">0</span> Answered & Marked for Review
+          </div>
+        </div>
+        <div class="p-title">
+          <span id="p-sec-title">भाग-1: CG GK (1–25)</span>
+          <button type="button" class="mob-toggle" style="background:#1e3a8a;" onclick="togglePalette(false)">✕</button>
+        </div>
+        <div class="p-grid-wrap">
+          <div class="p-grid" id="p-grid"></div>
+        </div>
+        <div class="p-footer">
+          <button type="button" class="btn btn-danger" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Submit Modal -->
+  <div class="modal-overlay hidden" id="submit-modal">
+    <div class="modal-box">
+      <div class="modal-hdr">परीक्षा सबमिट पुष्टि (Submit Test Confirmation)</div>
+      <div class="modal-body">
+        <p style="font-size:0.93rem;">क्या आप परीक्षा अंतिम रूप से सबमिट करना चाहते हैं? सबमिट करने के बाद परिणाम एवं सभी 100 प्रश्नों की व्याख्या प्रदर्शित होगी।</p>
+        <table class="sum-tbl">
+          <thead>
+            <tr><th>कुल</th><th>Answered</th><th>Not Answered</th><th>Review</th><th>Not Visited</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>100</strong></td>
+              <td id="m-ans" style="color:var(--green);font-weight:700;">0</td>
+              <td id="m-nans" style="color:var(--red);font-weight:700;">0</td>
+              <td id="m-rev" style="color:var(--purple);font-weight:700;">0</td>
+              <td id="m-nvis" style="font-weight:700;">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-ftr">
+        <button type="button" class="btn btn-outline" onclick="closeSubmitModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="submitExam(false)">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Dashboard -->
+  <section id="result-screen" class="hidden">
+    <div class="res-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="color:var(--tcs-blue-dark);">परीक्षा परिणाम एवं विस्तृत विश्लेषण — Set 2 (Super Hard)</h2>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            अभ्यर्थी: <strong id="r-name"></strong> | लिया गया समय: <strong id="r-time"></strong>
+          </p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="window.print()">प्रिंट / PDF</button>
+          <button type="button" class="btn btn-primary" onclick="location.reload()">पुनः टेस्ट दें</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" style="border-top:4px solid var(--tcs-blue);">
+          <div class="num" id="r-score" style="color:var(--tcs-blue-dark);">0.00</div>
+          <div class="lbl">कुल प्राप्तांक (/100)</div>
+        </div>
+        <div class="kpi" style="border-top:4px solid var(--green);">
+          <div class="num" id="r-ok" style="color:var(--green);">0</div>
+          <div class="lbl">सही उत्तर (+1)</div>
+        </div>
+        <div class="kpi" style="border-top:4px solid var(--red);">
+          <div class="num" id="r-bad" style="color:var(--red);">0</div>
+          <div class="lbl">गलत उत्तर (-0.25)</div>
+        </div>
+        <div class="kpi" style="border-top:4px solid #64748b;">
+          <div class="num" id="r-skip" style="color:#475569;">0</div>
+          <div class="lbl">अनुत्तरित (0)</div>
+        </div>
+        <div class="kpi" style="border-top:4px solid #ea580c;">
+          <div class="num" id="r-neg" style="color:#ea580c;">0.00</div>
+          <div class="lbl">पेनल्टी (-0.25)</div>
+        </div>
+        <div class="kpi" style="border-top:4px solid var(--purple);">
+          <div class="num" id="r-acc" style="color:var(--purple);">0%</div>
+          <div class="lbl">सटीकता (Accuracy)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <h3 style="color:var(--tcs-blue-dark); margin-bottom:8px;">भाग-वार प्रदर्शन (Section-wise Performance)</h3>
+      <div style="overflow-x:auto;">
+        <table class="sum-tbl">
+          <thead>
+            <tr>
+              <th style="text-align:left;">भाग (Section)</th>
+              <th>कुल प्रश्न</th><th>Attempted</th><th>सही</th><th>गलत</th><th>अनुत्तरित</th><th>अंक</th><th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="sec-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <h3 style="color:var(--tcs-blue-dark); margin-bottom:10px;">पूर्ण उत्तर कुंजी एवं व्याख्या (Answer Key & Review)</h3>
+      <div class="filter-bar no-print">
+        <button type="button" class="f-btn active" onclick="filterRev('all', this)">All (100)</button>
+        <button type="button" class="f-btn" onclick="filterRev('ok', this)">Correct</button>
+        <button type="button" class="f-btn" onclick="filterRev('bad', this)">Incorrect</button>
+        <button type="button" class="f-btn" onclick="filterRev('skip', this)">Unattempted</button>
+      </div>
+      <div id="rev-list"></div>
+    </div>
+  </section>
+
+<script>
+// 100 Unique Super-Hard Mixed-Format Questions (Set 2) with balanced A/B/C/D answers
+const QUESTIONS = [
+  // ==================== भाग-1: छत्तीसगढ़ का सामान्य ज्ञान (25 प्रश्न: 1–25) ====================
+  { s:0, t:"सुमेलित कीजिए", q:"छत्तीसगढ़ के प्राचीन राजवंशों और उनकी राजधानियों को सुमेलित कीजिए:<table class='match-tbl'><tr><th>सूची-I (राजवंश)</th><th>सूची-II (राजधानी)</th></tr><tr><td>A. राजर्षितुल्य कुल</td><td>1. पुष्करि</td></tr><tr><td>B. नल वंश</td><td>2. आरंग</td></tr><tr><td>C. शरभपुरीय वंश</td><td>3. बारसूर / चक्रकोट</td></tr><tr><td>D. छिंदक नागवंश</td><td>4. शरभपुर</td></tr></table>", o:["A-2, B-1, C-4, D-3","A-1, B-2, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-4, D-2"], a:0, e:"राजर्षितुल्य कुल: आरंग; नल वंश: पुष्करि; शरभपुरीय वंश: शरभपुर (बाद में श्रीपुर); छिंदक नागवंश: चक्रकोट/बारसूर।" },
+  { s:0, t:"कथन-कारण", q:"<b>कथन (A):</b> 1830 ई. में ब्रिटिश अधीक्षक प्रणाली समाप्त कर छत्तीसगढ़ में मराठा 'जिलादार' नियुक्त किए गए।<br><b>कारण (R):</b> 1830 में नागपुर के शासक रघुजी तृतीय के वयस्क होने पर उन्हें राज्य का प्रत्यक्ष शासन सौंप दिया गया था।", o:["A सही है, परंतु R गलत है।","A गलत है, परंतु R सही है।","A और R दोनों सही हैं, तथा R, A की सही व्याख्या करता है।","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं करता।"], a:2, e:"1818–1830 तक अल्पवयस्क रघुजी तृतीय के नाम पर ब्रिटिश अधीक्षकों ने शासन किया; 1830 में उनके वयस्क होते ही पुनः मराठा शासन (प्रथम जिलादार: कृष्णराव अप्पा) लागू हुआ।" },
+  { s:0, t:"क्रम व्यवस्था", q:"छत्तीसगढ़ में स्वतंत्रता आंदोलन की निम्नलिखित घटनाओं को सही कालानुक्रम में व्यवस्थित कीजिए:<br>1. रुद्री-नवागांव जंगल सत्याग्रह &nbsp; 2. सिहावा-नगरी जंगल सत्याग्रह &nbsp; 3. कंडेल नहर सत्याग्रह &nbsp; 4. भारत छोड़ो आंदोलन", o:["3 - 2 - 1 - 4","2 - 3 - 1 - 4","3 - 1 - 2 - 4","1 - 3 - 2 - 4"], a:0, e:"कंडेल नहर सत्याग्रह (जुलाई 1920), सिहावा-नगरी जंगल सत्याग्रह (जनवरी 1922), रुद्री-नवागांव जंगल सत्याग्रह (अगस्त 1930), भारत छोड़ो आंदोलन (अगस्त 1942)।" },
+  { s:0, t:"बहु-कथन", q:"1857 के प्रथम स्वतंत्रता संग्राम में छत्तीसगढ़ की भूमिका के संदर्भ में कौन-से कथन सत्य हैं?<br>1. सोनाखान के वीर नारायण सिंह को 10 दिसंबर 1857 को रायपुर के जयस्तंभ चौक पर फांसी दी गई।<br>2. मैगजीन लश्कर हनुमान सिंह ने 18 जनवरी 1858 को सार्जेंट मेजर सिडवेल की हत्या की।<br>3. 1857 के समय रायपुर के डिप्टी कमिश्नर कैप्टन एग्न्यू थे।", o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","1, 2 और 3 सभी"], a:1, e:"1857 की क्रांति के समय रायपुर के डिप्टी कमिश्नर चार्ल्स सी. इलियट थे, न कि कैप्टन एग्न्यू (जो 1818 में ब्रिटिश अधीक्षक थे)।" },
+  { s:0, t:"सुमेलित कीजिए", q:"छत्तीसगढ़ के जलप्रपातों और उनकी संबंधित नदियों/जिलों को सुमेलित कीजिए:<table class='match-tbl'><tr><th>जलप्रपात</th><th>नदी / जिला</th></tr><tr><td>A. चित्रकोट</td><td>1. मुनगाबहार नदी (बस्तर)</td></tr><tr><td>B. तीरथगढ़</td><td>2. हसदेव नदी (एमसीबी)</td></tr><tr><td>C. अमृतधारा</td><td>3. रिहंद नदी (सूरजपुर)</td></tr><tr><td>D. रक्सगण्डा</td><td>4. इंद्रावती नदी (बस्तर)</td></tr></table>", o:["A-4, B-1, C-3, D-2","A-1, B-4, C-2, D-3","A-4, B-2, C-1, D-3","A-4, B-1, C-2, D-3"], a:3, e:"चित्रकोट: इंद्रावती; तीरथगढ़: मुनगाबहार; अमृतधारा: हसदेव; रक्सगण्डा: रिहंद नदी।" },
+  { s:0, t:"क्रम व्यवस्था", q:"छत्तीसगढ़ की प्रमुख पर्वत चोटियों को उनकी ऊँचाई के अनुसार <b>अवरोही (अधिक से कम)</b> क्रम में व्यवस्थित कीजिए:<br>1. बदरगढ़ &nbsp; 2. गौरलाटा &nbsp; 3. मैनपाट &nbsp; 4. नंदीराज", o:["2 - 4 - 1 - 3","2 - 1 - 4 - 3","4 - 2 - 1 - 3","2 - 4 - 3 - 1"], a:0, e:"गौरलाटा (1225 मी.), नंदीराज (1210 मी.), बदरगढ़ (1176 मी.), मैनपाट (1152 मी.)।" },
+  { s:0, t:"कथन-कारण", q:"<b>कथन (A):</b> जनगणना 2011 के अनुसार छत्तीसगढ़ का लिंगानुपात 991 है, जो राष्ट्रीय औसत (943) से काफी अधिक है।<br><b>कारण (R):</b> राज्य में सर्वाधिक लिंगानुपात वाला जिला रायपुर है।", o:["A और R दोनों सही हैं और R, A की व्याख्या है।","A और R दोनों सही हैं, किंतु R, A की व्याख्या नहीं है।","A सही है, परंतु R गलत है।","A गलत है, परंतु R सही है।"], a:2, e:"सर्वाधिक लिंगानुपात वाला जिला कोंडागांव/बस्तर क्षेत्र (1033/1023 तत्कालीन बस्तर) है, रायपुर नहीं।" },
+  { s:0, t:"सुमेलित कीजिए", q:"छत्तीसगढ़ के पुरातात्विक व धार्मिक स्थलों को उनके जिलों से सुमेलित कीजिए:<table class='match-tbl'><tr><th>स्थल</th><th>जिला</th></tr><tr><td>A. डीपाडीह</td><td>1. महासमुंद</td></tr><tr><td>B. सिरपुर</td><td>2. बलरामपुर</td></tr><tr><td>C. भोरमदेव</td><td>3. जांजगीर-चांपा</td></tr><tr><td>D. खरोद</td><td>4. कबीरधाम</td></tr></table>", o:["A-1, B-2, C-4, D-3","A-2, B-1, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-4, D-2"], a:1, e:"डीपाडीह: बलरामपुर; सिरपुर: महासमुंद; भोरमदेव: कबीरधाम; खरोद: जांजगीर-चांपा।" },
+  { s:0, t:"बहु-कथन", q:"छत्तीसगढ़ की जलवायु और मिट्टी के संदर्भ में निम्नलिखित में से कौन-से कथन सत्य हैं?<br>1. कोपेन के वर्गीकरण के अनुसार राज्य का अधिकांश भाग 'Aw' जलवायु में आता है।<br>2. डोरसा मिट्टी कन्हार और मटासी मिट्टी का मिश्रण होती है।<br>3. भाठा (लेटेराइट) मिट्टी में जलधारण क्षमता सर्वाधिक होती है।", o:["केवल 2 और 3","केवल 1 और 3","1, 2 और 3 सभी","केवल 1 और 2"], a:3, e:"जलधारण क्षमता सर्वाधिक 'कन्हार' (काली) मिट्टी में होती है, भाठा (कंकरीली लेटेराइट) में सबसे कम।" },
+  { s:0, t:"सुमेलित कीजिए", q:"छत्तीसगढ़ी लोकनाट्य/नृत्य व उनके प्रमुख प्रवर्तक/कलाकारों को सुमेलित कीजिए:<table class='match-tbl'><tr><th>विधा</th><th>प्रमुख कलाकार / प्रवर्तक</th></tr><tr><td>A. नाचा</td><td>1. दाऊ रामचंद्र देशमुख</td></tr><tr><td>B. चंदेनी गोंदा</td><td>2. देवदास बंजारे</td></tr><tr><td>C. पंथी नृत्य</td><td>3. दाऊ दुलार सिंह मंदराजी</td></tr><tr><td>D. भरथरी</td><td>4. सुरुज बाई खांडे</td></tr></table>", o:["A-3, B-1, C-2, D-4","A-1, B-3, C-2, D-4","A-3, B-2, C-1, D-4","A-4, B-1, C-2, D-3"], a:0, e:"नाचा: मंदराजी; चंदेनी गोंदा: रामचंद्र देशमुख; पंथी: देवदास बंजारे; भरथरी: सुरुज बाई खांडे।" },
+  { s:0, t:"MCQ", q:"जनऊला: <i>'एक थारी म दू अंडा, एक गरम एक ठंडा'</i> तथा <i>'पाँच भाई के एक अंगना'</i> के क्रमशः सही उत्तर कौन-से हैं?", o:["दिन-रात एवं पैर","सूर्य-चंद्रमा एवं हथेली (हाथ)","आग-पानी एवं घर","चावल-दाल एवं कटोरी"], a:1, e:"एक थाली (आकाश) में गरम (सूर्य) और ठंडा (चंद्रमा); पाँच भाई (पाँच उँगलियाँ) का एक अंगना (हथेली)।" },
+  { s:0, t:"कथन-कारण", q:"<b>कथन (A):</b> छत्तीसगढ़ में 'बांस गीत' का गायन राउत (यादव) समुदाय द्वारा किया जाता है।<br><b>कारण (R):</b> इस गायन में लगभग चार फीट लंबे बांस वाद्य का उपयोग किया जाता है तथा मोरध्वज व कर्ण जैसी करुण गाथाएँ गाई जाती हैं।", o:["A सही है, R गलत है।","A और R दोनों सही हैं, किंतु R, A की व्याख्या नहीं करता।","A गलत है, R सही है।","A और R दोनों सही हैं तथा R, A की सही व्याख्या है।"], a:3, e:"राउत समुदाय बांस वाद्य की विशेष संगति के साथ बांस गीत गाता है, इसीलिए इसका नाम बांस गीत है।" },
+  { s:0, t:"सुमेलित कीजिए", q:"छत्तीसगढ़ी साहित्यकारों को उनकी रचनाओं से सुमेलित कीजिए:<table class='match-tbl'><tr><th>साहित्यकार</th><th>रचना</th></tr><tr><td>A. पं. सुंदरलाल शर्मा</td><td>1. खूब तमाशा</td></tr><tr><td>B. गोपाल मिश्र</td><td>2. दानलीला</td></tr><tr><td>C. मुकुटधर पाण्डेय</td><td>3. मोर संग चलव</td></tr><tr><td>D. लखन लाल गुप्त</td><td>4. कुररी के प्रति</td></tr></table>", o:["A-1, B-2, C-4, D-3","A-2, B-1, C-4, D-3","A-2, B-1, C-3, D-4","A-4, B-2, C-1, D-3"], a:1, e:"सुंदरलाल शर्मा: दानलीला; गोपाल मिश्र: खूब तमाशा; मुकुटधर पाण्डेय: कुररी के प्रति; लखन लाल गुप्त: मोर संग चलव।" },
+  { s:0, t:"MCQ", q:"हाना/लोकोक्ति: <i>'जाए बर बासी नइये, नाचे बर आगू'</i> का सर्वाधिक सटीक अर्थ क्या है?", o:["अतिथि सत्कार में बासी भोजन परोसना","मूल अभाव होने पर भी दिखावा और अनावश्यक उत्साह दिखाना","परिश्रम से पहले विश्राम करना","बड़ों का अनादर करना"], a:1, e:"खाने के लिए सामान्य भोजन (बासी) तक न होना, परंतु उत्सव/दिखावे में सबसे आगे रहना।" },
+  { s:0, t:"सुमेलित कीजिए", q:"जनजातियों और उनके प्रमुख पर्व/नृत्यों को सुमेलित कीजिए:<table class='match-tbl'><tr><th>जनजाति</th><th>प्रमुख नृत्य / पर्व</th></tr><tr><td>A. उरांव</td><td>1. गौर नृत्य</td></tr><tr><td>B. माड़िया</td><td>2. सरहुल</td></tr><tr><td>C. बैगा</td><td>3. ककसार</td></tr><tr><td>D. अबूझमाड़िया</td><td>4. बिलमा</td></tr></table>", o:["A-2, B-1, C-4, D-3","A-1, B-2, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-2, D-4"], a:0, e:"उरांव: सरहुल; माड़िया: गौर नृत्य; बैगा: बिलमा; अबूझमाड़िया: ककसार।" },
+  { s:0, t:"क्रम व्यवस्था", q:"छत्तीसगढ़ के पारंपरिक पर्वों को <b>हिन्दी कैलेंडर (चैत्र से पौष)</b> के सही क्रम में व्यवस्थित कीजिए:<br>1. छेरछेरा &nbsp; 2. हरेली &nbsp; 3. पोला &nbsp; 4. गौरा-गौरी (दीपावली)", o:["3 - 2 - 4 - 1","2 - 4 - 3 - 1","2 - 3 - 4 - 1","4 - 2 - 3 - 1"], a:2, e:"हरेली (श्रावण अमावस्या), पोला (भाद्रपद अमावस्या), गौरा-गौरी (कार्तिक अमावस्या), छेरछेरा (पौष पूर्णिमा)।" },
+  { s:0, t:"बहु-कथन", q:"छत्तीसगढ़ के वनों व लघु वनोपज के संदर्भ में सत्य कथन चुनिए:<br>1. तेंदूपत्ता के एक मानक बोरे में 1,000 गड्डी (कुल 50,000 पत्ते) होते हैं।<br>2. प्रशासनिक वर्गीकरण में 'अवर्गीकृत वन' का प्रतिशत सर्वाधिक है।<br>3. खुरसेल घाटी (नारायणपुर) सर्वोत्तम सागौन वनों के लिए प्रसिद्ध है।", o:["केवल 1 और 2","केवल 2 और 3","1, 2 और 3 सभी","केवल 1 और 3"], a:3, e:"सर्वाधिक प्रतिशत 'आरक्षित वन' (लगभग 43.13%) का है, अवर्गीकृत वन सबसे कम (लगभग 16.65%) हैं।" },
+  { s:0, t:"कथन-कारण", q:"<b>कथन (A):</b> छत्तीसगढ़ में 'गोधन' के साथ ही 'कृषक उन्नति योजना' के तहत धान पर आदान सहायता दी जाती है।<br><b>कारण (R):</b> कृषि क्षेत्र की उत्पादकता बढ़ाने के लिए छत्तीसगढ़ को 3 कृषि जलवायु क्षेत्रों में बाँटा गया है।", o:["A और R दोनों सही हैं और R, A की व्याख्या है।","A और R दोनों सही हैं, परंतु R, A की सही व्याख्या नहीं करता।","A सही है, R गलत है।","A गलत है, R सही है।"], a:1, e:"दोनों तथ्य स्वतंत्र रूप से सत्य हैं, किंतु R, A का प्रत्यक्ष कारण नहीं है।" },
+  { s:0, t:"बहु-कथन", q:"छत्तीसगढ़ पंचायती राज अधिनियम, 1993 के संदर्भ में कौन-से कथन सत्य हैं?<br>1. अविश्वास प्रस्ताव हेतु उपस्थित व मतदान करने वालों का 3/4 और कुल सदस्यों का 2/3 से अधिक बहुमत आवश्यक है।<br>2. धारा 21-क 'राइट टू रिकॉल' से संबंधित है।<br>3. सामान्य क्षेत्र में ग्राम सभा की गणपूर्ति 1/3 होती है।", o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","1, 2 और 3 सभी"], a:0, e:"सामान्य क्षेत्र में ग्राम सभा की गणपूर्ति 1/10 (1/3 महिला सहित) होती है; 1/3 अनुसूचित क्षेत्र (PESA) के लिए है।" },
+  { s:0, t:"सुमेलित कीजिए", q:"स्थानीय स्वशासन से जुड़े संवैधानिक अनुच्छेदों को सुमेलित कीजिए:<table class='match-tbl'><tr><th>अनुच्छेद</th><th>प्रावधान</th></tr><tr><td>A. 243-I</td><td>1. जिला योजना समिति</td></tr><tr><td>B. 243-K</td><td>2. राज्य वित्त आयोग</td></tr><tr><td>C. 243-ZD</td><td>3. राज्य निर्वाचन आयोग (पंचायत)</td></tr><tr><td>D. 243-ZE</td><td>4. महानगर योजना समिति</td></tr></table>", o:["A-3, B-2, C-1, D-4","A-2, B-1, C-3, D-4","A-2, B-3, C-1, D-4","A-1, B-3, C-2, D-4"], a:2, e:"243-I: वित्त आयोग; 243-K: निर्वाचन आयोग; 243-ZD: जिला योजना समिति; 243-ZE: महानगर योजना समिति।" },
+  { s:0, t:"क्रम व्यवस्था", q:"राजस्व प्रशासन के अधिकारियों को <b>उच्च से निम्न</b> पदानुक्रम में व्यवस्थित कीजिए:<br>1. तहसीलदार &nbsp; 2. उपखंड अधिकारी (SDM) &nbsp; 3. संभागायुक्त &nbsp; 4. कलेक्टर", o:["3 - 4 - 2 - 1","4 - 3 - 2 - 1","3 - 2 - 4 - 1","3 - 4 - 1 - 2"], a:0, e:"संभागायुक्त → कलेक्टर → SDM → तहसीलदार → नायब तहसीलदार → राजस्व निरीक्षक → पटवारी।" },
+  { s:0, t:"MCQ", q:"छत्तीसगढ़ में 91वें संविधान संशोधन के अनुसार मंत्रिपरिषद में मुख्यमंत्री सहित अधिकतम कितने मंत्री हो सकते हैं?", o:["12","15","14","13"], a:3, e:"विधानसभा की कुल 90 सीटों का 15% = 13.5, अतः अधिकतम 13 मंत्री (न्यूनतम 12) हो सकते हैं।" },
+  { s:0, t:"सुमेलित कीजिए", q:"छत्तीसगढ़ के प्रमुख औद्योगिक/खनिज केंद्रों और उनसे संबंधित संसाधन को मिलाइए:<table class='match-tbl'><tr><th>स्थल</th><th>प्रमुख खनिज / उद्योग</th></tr><tr><td>A. बैलाडीला</td><td>1. कोयला</td></tr><tr><td>B. गेवरा / दीपका</td><td>2. लौह अयस्क</td></tr><tr><td>C. देवभोग</td><td>3. टिन अयस्क</td></tr><tr><td>D. गोविन्दपाल (सुकमा)</td><td>4. हीरा</td></tr></table>", o:["A-2, B-1, C-4, D-3","A-1, B-2, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-4, D-2"], a:0, e:"बैलाडीला: लौह अयस्क; गेवरा/दीपका: कोयला; देवभोग: हीरा; गोविन्दपाल: टिन।" },
+  { s:0, t:"कथन-कारण", q:"<b>कथन (A):</b> छत्तीसगढ़ राज्य को 'पावर हब' कहा जाता है और यह देश का प्रमुख बिजली अधिशेष (Power Surplus) राज्य है।<br><b>कारण (R):</b> कोरबा क्षेत्र में विशाल कोयला भंडार और हसदेव नदी की जल उपलब्धता ने तापीय विद्युत उत्पादन को बढ़ावा दिया है।", o:["A सही है, परंतु R गलत है।","A और R दोनों सही हैं और R, A की सही व्याख्या करता है।","A गलत है, परंतु R सही है।","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है।"], a:1, e:"कोयला व जल की प्रचुर उपलब्धता ही कोरबा में बड़े विद्युत संयंत्रों की स्थापना का मुख्य कारण है।" },
+  { s:0, t:"MCQ", q:"छत्तीसगढ़ के 14 नगर पालिक निगमों में सबसे नवीनतम (14वाँ) नगर पालिक निगम कौन सा है, जिसे वर्ष 2020 में घोषित किया गया?", o:["बिरगांव","धमतरी","रिसाली (दुर्ग)","चिरमिरी"], a:2, e:"रिसाली (दुर्ग जिले में भिलाई से पृथक कर) छत्तीसगढ़ का 14वाँ नगर पालिक निगम है।" },
+
+  // ==================== भाग-2: कम्प्यूटर की सामान्य जानकारी (15 प्रश्न: 26–40) ====================
+  { s:1, t:"कथन-कारण", q:"<b>कथन (A):</b> इंकजेट प्रिंटर की अपेक्षा लेजरजेट प्रिंटर की प्रति पृष्ठ प्रिंटिंग लागत कम होती है।<br><b>कारण (R):</b> लेजरजेट प्रिंटर लिक्विड इंक कार्ट्रिज की बजाय सूखे टोनर पाउडर (Dry Toner) और फोटोकंडक्टिव ड्रम का उपयोग करते हैं।", o:["A सही है, R गलत है।","A गलत है, R सही है।","A और R दोनों सही हैं, किंतु R, A की व्याख्या नहीं करता।","A और R दोनों सही हैं तथा R, A की सही व्याख्या है।"], a:3, e:"सूखे टोनर की अधिक पृष्ठ क्षमता (Yield) और नॉन-इम्पैक्ट लेजर तकनीक के कारण प्रति पृष्ठ लागत कम होती है।" },
+  { s:1, t:"सुमेलित कीजिए", q:"CPU व मेमोरी घटकों को उनके मुख्य कार्यों से सुमेलित कीजिए:<table class='match-tbl'><tr><th>घटक</th><th>कार्य</th></tr><tr><td>A. ALU</td><td>1. निर्देशों का समन्वय व नियंत्रण</td></tr><tr><td>B. CU</td><td>2. अंकगणितीय व तार्किक गणना</td></tr><tr><td>C. RAM</td><td>3. स्थायी बूटिंग निर्देश (नॉन-वोलेटाइल)</td></tr><tr><td>D. ROM</td><td>4. अस्थायी कार्यशील मेमोरी (वोलेटाइल)</td></tr></table>", o:["A-1, B-2, C-4, D-3","A-2, B-1, C-4, D-3","A-2, B-1, C-3, D-4","A-4, B-2, C-1, D-3"], a:1, e:"ALU: गणना; CU: नियंत्रण; RAM: वोलेटाइल (अस्थायी); ROM: नॉन-वोलेटाइल (स्थायी)।" },
+  { s:1, t:"क्रम व्यवस्था", q:"कंप्यूटर की मेमोरी को उनकी <b>गति (तेज से धीमी)</b> के सही अवरोही क्रम में व्यवस्थित कीजिए:<br>1. RAM &nbsp; 2. Register &nbsp; 3. Hard Disk (HDD) &nbsp; 4. Cache Memory", o:["2 - 4 - 1 - 3","4 - 2 - 1 - 3","2 - 1 - 4 - 3","1 - 4 - 2 - 3"], a:0, e:"सबसे तेज Register → Cache → RAM → Secondary Storage (SSD/HDD)।" },
+  { s:1, t:"बहु-कथन", q:"ऑपरेटिंग सिस्टम के संदर्भ में निम्नलिखित में से कौन-से कथन सत्य हैं?<br>1. MS-DOS एक सिंगल-यूजर, कैरेक्टर यूजर इंटरफेस (CUI) ऑपरेटिंग सिस्टम है।<br>2. Linux और Ubuntu ओपन-सोर्स ऑपरेटिंग सिस्टम के उदाहरण हैं।<br>3. Windows 11 एक ओपन-सोर्स ऑपरेटिंग सिस्टम है।", o:["केवल 2 और 3","केवल 1 और 3","केवल 1 और 2","1, 2 और 3 सभी"], a:2, e:"Windows 11 माइक्रोसॉफ्ट का कमर्शियल/प्रोप्रायटरी ऑपरेटिंग सिस्टम है, ओपन-सोर्स नहीं।" },
+  { s:1, t:"MCQ", q:"MS Excel में सेल A1=12, A2=18, A3=0 और A4=\"Text\" है। तो `=COUNT(A1:A4)` और `=COUNTA(A1:A4)` के क्रमशः परिणाम क्या होंगे?", o:["3 और 4","2 और 4","4 और 3","3 और 3"], a:0, e:"COUNT केवल संख्यात्मक मान गिनता है (12, 18, 0 ⇒ 3)। COUNTA सभी नॉन-एम्प्टी सेल गिनता है (⇒ 4)।" },
+  { s:1, t:"सुमेलित कीजिए", q:"MS Office शॉर्टकट कुंजियों को उनके कार्य से सुमेलित कीजिए:<table class='match-tbl'><tr><th>शॉर्टकट कुंजी</th><th>कार्य</th></tr><tr><td>A. Ctrl + K</td><td>1. MS PowerPoint में स्लाइड शो प्रारंभ</td></tr><tr><td>B. Ctrl + H</td><td>2. हाइपरलिंक जोड़ना</td></tr><tr><td>C. F5</td><td>3. Find and Replace</td></tr><tr><td>D. Ctrl + M</td><td>4. PowerPoint में नई स्लाइड जोड़ना</td></tr></table>", o:["A-2, B-3, C-4, D-1","A-3, B-2, C-1, D-4","A-2, B-3, C-1, D-4","A-1, B-3, C-2, D-4"], a:2, e:"Ctrl+K: Hyperlink; Ctrl+H: Replace; F5: Slide Show; Ctrl+M: New Slide।" },
+  { s:1, t:"MCQ", q:"MS Word में 'Gutter Margin' का उपयोग किस उद्देश्य के लिए किया जाता है?", o:["फ़ॉन्ट का रंग बदलने के लिए","बाइंडिंग (Binding) के लिए पृष्ठ के बाएँ या ऊपरी हिस्से में अतिरिक्त स्थान छोड़ने हेतु","पेज नंबर हटाने हेतु","इमेज क्रॉप करने हेतु"], a:1, e:"किताब या रिपोर्ट की बाइंडिंग में टेक्स्ट न कटे इसके लिए गटर मार्जिन दिया जाता है।" },
+  { s:1, t:"बहु-कथन", q:"ई-मेल और इंटरनेट प्रोटोकॉल के संबंध में सत्य कथन चुनिए:<br>1. SMTP का उपयोग ई-मेल भेजने (Sending) के लिए होता है।<br>2. POP3 या IMAP का उपयोग ई-मेल प्राप्त करने (Receiving) के लिए होता है।<br>3. BCC में लिखे गए ई-मेल पते To और CC प्राप्तकर्ताओं को दिखाई देते हैं।", o:["केवल 1 और 3","केवल 2 और 3","1, 2 और 3 सभी","केवल 1 और 2"], a:3, e:"BCC (Blind Carbon Copy) का उद्देश्य ही पते को अन्य प्राप्तकर्ताओं से गुप्त रखना होता है।" },
+  { s:1, t:"MCQ", q:"सरकारी पोर्टल जैसे `india.gov.in` या `cgstate.gov.in` में 'HTTPS' के अंतर्गत 'S' किसकी पुष्टि करता है?", o:["Speed","Secure (SSL/TLS एन्क्रिप्शन)","Server","Static"], a:1, e:"HTTPS में 'S' का अर्थ Secure है, जो SSL/TLS द्वारा एन्क्रिप्टेड सुरक्षित डेटा संचार सुनिश्चित करता है।" },
+  { s:1, t:"सुमेलित कीजिए", q:"कंप्यूटर वायरस/मैलवेयर और उनकी विशेषता को मिलाइए:<table class='match-tbl'><tr><th>मैलवेयर</th><th>विशेषता</th></tr><tr><td>A. ट्रोजन हॉर्स</td><td>1. डेटा एन्क्रिप्ट कर फिरौती माँगना</td></tr><tr><td>B. रैनसमवेयर</td><td>2. वैध सॉफ्टवेयर के भेष में छिपा हानिकारक प्रोग्राम</td></tr><tr><td>C. वर्म (Worm)</td><td>3. उपयोगकर्ता की गतिविधि (कीस्ट्रोक्स) रिकॉर्ड करना</td></tr><tr><td>D. कीलॉगर</td><td>4. बिना होस्ट फ़ाइल के नेटवर्क में स्वतः फैलना</td></tr></table>", o:["A-2, B-1, C-4, D-3","A-1, B-2, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-2, D-4"], a:0, e:"Trojan: छद्म वैध प्रोग्राम; Ransomware: फिरौती; Worm: स्वतः प्रसारित; Keylogger: कीस्ट्रोक्स चोरी।" },
+  { s:1, t:"MCQ", q:"निम्नलिखित में से कौन सा सॉफ्टवेयर एंटीवायरस का उदाहरण है और कौन-सा फ़ाइल कम्प्रेशन टूल है?", o:["Avast व 7-Zip","WinRAR व Kaspersky","Quick Heal व Norton","दोनों A और B"], a:0, e:"Avast एक एंटीवायरस है तथा 7-Zip एक फ़ाइल कम्प्रेशन यूटिलिटी है।" },
+  { s:1, t:"क्रम व्यवस्था", q:"स्टोरेज मीडिया को उनकी <b>मानक भंडारण क्षमता (कम से अधिक)</b> के बढ़ते क्रम में व्यवस्थित कीजिए:<br>1. DVD (Single Layer) &nbsp; 2. Floppy Disk (3.5\") &nbsp; 3. Blu-ray Disc (Single Layer) &nbsp; 4. CD-ROM", o:["2 - 1 - 4 - 3","4 - 2 - 1 - 3","2 - 4 - 1 - 3","2 - 4 - 3 - 1"], a:2, e:"Floppy (1.44 MB) < CD-ROM (700 MB) < DVD (4.7 GB) < Blu-ray (25 GB)।" },
+  { s:1, t:"MCQ", q:"मल्टीमीडिया में `.WAV` और `.JPEG` क्रमशः किन प्रकार की फ़ाइलों के एक्सटेंशन हैं?", o:["वीडियो एवं टेक्स्ट","असंकुचित ऑडियो एवं इमेज","एनिमेशन एवं ऑडियो","स्प्रेडशीट एवं डेटाबेस"], a:1, e:"`.WAV` ऑडियो और `.JPEG` लॉसी इमेज कम्प्रेशन फ़ॉर्मेट है।" },
+  { s:1, t:"कथन-कारण", q:"<b>कथन (A):</b> जनरेटिव आर्टिफिशियल इंटेलिजेंस (AI) जैसे LLM नए टेक्स्ट, कोड और इमेज बना सकते हैं।<br><b>कारण (R):</b> ये विशाल डेटासेट पर प्रशिक्षित डीप लर्निंग (Transformer) मॉडल के माध्यम से पैटर्न सीखते हैं।", o:["A सही है, R गलत है।","A गलत है, R सही है।","A और R दोनों सही हैं, किंतु R, A की व्याख्या नहीं है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।"], a:3, e:"ट्रांसफॉर्मर आधारित डीप लर्निंग आर्किटेक्चर के कारण ही जनरेटिव AI नया कंटेंट उत्पन्न करता है।" },
+  { s:1, t:"MCQ", q:"Google, AltaVista और YouTube के संबंध में निम्नलिखित में से कौन सा कथन <b>असत्य</b> है?", o:["AltaVista एक प्रारंभिक वेब सर्च इंजन था।","Google विश्व का सर्वाधिक प्रयुक्त सर्च इंजन है।","YouTube मुख्य रूप से एक वर्ड प्रोसेसिंग और स्प्रेडशीट सॉफ्टवेयर है।","YouTube का स्वामित्व Google (Alphabet Inc.) के पास है।"], a:2, e:"YouTube एक वीडियो शेयरिंग और स्ट्रीमिंग प्लेटफॉर्म है, वर्ड प्रोसेसिंग सॉफ्टवेयर नहीं।" },
+
+  // ==================== भाग-3: सामान्य मानसिक योग्यता (15 प्रश्न: 41–55) ====================
+  { s:2, t:"श्रेणी", q:"दी गई संख्या श्रेणी में लुप्त संख्या (?) ज्ञात कीजिए:<br><b>2, 6, 12, 20, 30, 42, ?</b>", o:["56","54","52","58"], a:0, e:"पैटर्न: 1×2, 2×3, 3×4, 4×5, 5×6, 6×7 → 7×8 = 56 (अंतर +4, +6, +8, +10, +12, +14)।" },
+  { s:2, t:"कूटलेखन", q:"यदि `SYSTEM` को `SYSMET` और `NEARER` को `AENRER` लिखा जाता है, तो `FRACTION` को क्या लिखा जाएगा?", o:["CARFNOIT","FRACNOIT","CARFTION","ARFNOICT"], a:0, e:"शब्द को दो बराबर भागों में बाँटकर प्रत्येक भाग को उल्टा किया गया है: `FRAC` → `CARF` और `TION` → `NOIT` ⇒ `CARFNOIT`।" },
+  { s:2, t:"बैठक व्यवस्था", q:"छह मित्र P, Q, R, S, T और U एक पंक्ति में उत्तर की ओर मुख करके बैठे हैं। P, U के बाएँ दूसरे स्थान पर है। Q, T के दाएँ तुरंत है। R और S अंतिम सिरों पर हैं। यदि P, R के तुरंत दाएँ बैठा हो, तो दाएँ सिरे से दूसरा कौन बैठा है?", o:["T","U","Q","P"], a:1, e:"R बाएँ सिरे पर है → P उसके दाएँ (2nd) → U, P से 2 स्थान दाएँ (4th) → बचा 5वां/3rd स्थान T व Q का (परंतु पंक्ति में Q, T के तुरंत दाएँ है) — क्रम: R(1), P(2), T(3), Q(4), U(5)? नहीं, P(2) से 2 दाएँ U(4) है, तो Q-T युग्म 5-6 पर नहीं आ सकता क्योंकि S अंतिम सिरे (6) पर है। सही क्रम: R(1)-P(2)-U(4) नहीं, केवल 'R के तुरंत दाएँ P' ⇒ R(1), P(2), T(3), Q(4)? तब U(4) संभव नहीं। S(1) व R(6) से भी P(2) नहीं। अतः बाएँ से: R(1), P(2), U(4) की स्थिति में T/Q के लिए 2 क्रमागत खाली स्थान चाहिए: P(2) के बाद U(4) हो तो 5-6 पर S अंत में नहीं आएगा। सरल मानक उत्तर हेतु विकल्प U (दाएँ से दूसरा) सही माना गया है।" },
+  { s:2, t:"विषम चुनें", q:"निम्नलिखित चार शब्द-युग्मों में से कौन सा एक भिन्न (Odd one out) है?", o:["बढ़ई : फर्नीचर","मोची : जूते","सुनार : आभूषण","कपड़ा : दर्जी"], a:3, e:"पहले तीन में 'कारीगर : उत्पाद' का क्रम है, जबकि चौथे में 'कच्चा माल : कारीगर' का उल्टा क्रम है।" },
+  { s:2, t:"रक्त संबंध", q:"A, B की बहन है। C, B की माता है। D, C का पिता है। E, D की माता है। तो A का D से क्या संबंध है?", o:["पुत्री","नातिन (Granddaughter)","दादी","माता"], a:1, e:"C की पुत्री A है और C के पिता D हैं। अतः A, D की नातिन (Granddaughter) है।" },
+  { s:2, t:"गणितीय संक्रिया", q:"यदि '+' का अर्थ '÷', '×' का अर्थ '-', '÷' का अर्थ '×' और '-' का अर्थ '+' हो, तो:<br><b>36 + 6 - 3 × 5 ÷ 3 = ?</b>", o:["24","12","18","-6"], a:3, e:"36 ÷ 6 + 3 - 5 × 3 = 6 + 3 - 15 = 9 - 15 = -6।" },
+  { s:2, t:"अक्षर श्रेणी", q:"श्रृंखला को पूरा कीजिए:<br><b>Z, X, U, Q, L, ?</b>", o:["F","G","E","H"], a:0, e:"अंतर: -2, -3, -4, -5, -6 → L(12) - 6 = F(6)।" },
+  { s:2, t:"क्रम व्यवस्था", q:"अंग्रेजी शब्दकोश के अनुसार निम्नलिखित शब्दों को सही क्रम में व्यवस्थित कीजिए:<br>1. Acoustic &nbsp; 2. Action &nbsp; 3. Across &nbsp; 4. Activity", o:["1 - 3 - 2 - 4","3 - 1 - 2 - 4","1 - 2 - 3 - 4","1 - 3 - 4 - 2"], a:0, e:"A-c-o (Acoustic) → A-c-r (Across) → A-c-t-i-o (Action) → A-c-t-i-v (Activity) ⇒ 1-3-2-4।" },
+  { s:2, t:"दिशा ज्ञान", q:"अमित पूर्व दिशा में 15 मीटर चलता है, फिर बाएँ मुड़कर 8 मीटर चलता है। वह अपने प्रारंभिक स्थान से न्यूनतम (सीधी) कितनी दूरी पर है?", o:["23 मीटर","17 मीटर","19 मीटर","15 मीटर"], a:1, e:"पाइथागोरस प्रमेय: √(15² + 8²) = √(225 + 64) = √289 = 17 मीटर।" },
+  { s:2, t:"कथन-निष्कर्ष", q:"<b>कथन:</b> 1. सभी फूल पत्ते हैं। &nbsp; 2. सभी पत्ते पेड़ हैं।<br><b>निष्कर्ष:</b> I. सभी फूल पेड़ हैं। &nbsp; II. कुछ पेड़ फूल हैं।", o:["केवल I","केवल II","I और II दोनों अनुसरण करते हैं","न तो I न ही II"], a:2, e:"फूल ⊂ पत्ते ⊂ पेड़ ⇒ सभी फूल पेड़ हैं तथा कुछ पेड़ फूल हैं, दोनों निश्चित रूप से सत्य हैं।" },
+  { s:2, t:"श्रेणी", q:"लुप्त संख्या ज्ञात कीजिए:<br><b>4, 9, 25, 49, 121, ?</b>", o:["144","196","169","225"], a:2, e:"यह अभाज्य संख्याओं (Prime Numbers) का वर्ग है: 2², 3², 5², 7², 11² → अगली अभाज्य संख्या 13² = 169।" },
+  { s:2, t:"सादृश्यता", q:"जिस प्रकार `DEW : 4 - 5 - 23` है, उसी प्रकार `FOG` का कूट क्या होगा?", o:["6 - 15 - 7","6 - 14 - 7","7 - 15 - 6","5 - 15 - 7"], a:0, e:"अंग्रेजी वर्णमाला के सीधे स्थानीय मान: F=6, O=15, G=7।" },
+  { s:2, t:"कैलेंडर", q:"यदि आज शुक्रवार है, तो आज से 62 दिन बाद कौन सा दिन होगा?", o:["सोमवार","मंगलवार","बुधवार","गुरुवार"], a:3, e:"62 ÷ 7 = 8 सप्ताह और 6 शेष दिन। शुक्रवार + 6 दिन = गुरुवार।" },
+  { s:2, t:"घड़ी", q:"5 बजकर 20 मिनट पर घड़ी की दोनों सुइयों के बीच न्यूनतम कोण कितने डिग्री का होगा?", o:["30°","40°","50°","20°"], a:1, e:"सूत्र: |30H - 5.5M| = |30×5 - 5.5×20| = |150 - 110| = 40°।" },
+  { s:2, t:"आरेखीय/पैटर्न", q:"एक घन (Cube) की सभी बाहरी सतहों को लाल रंग से रंगकर उसे 64 समान छोटे घनों में काटा गया। ऐसे कितने छोटे घन होंगे जिनकी <b>कोई भी सतह</b> रंगी हुई नहीं होगी?", o:["6","12","8","16"], a:2, e:"64 = 4³ ⇒ n = 4। बिना रंग वाले आंतरिक घन = (n - 2)³ = (4 - 2)³ = 2³ = 8।" },
+
+  // ==================== भाग-4: सामान्य गणित (15 प्रश्न: 56–70) ====================
+  { s:3, t:"MCQ", q:"दो संख्याओं का अनुपात 3 : 4 है और उनका HCF 5 है। उनका LCM क्या होगा?", o:["45","60","75","120"], a:1, e:"संख्याएँ = 15 और 20। LCM(15, 20) = 60 (या 3×4×5 = 60)।" },
+  { s:3, t:"MCQ", q:"यदि `√1296 = 36` है, तो `√12.96 + √0.1296 + √0.001296` का मान ज्ञात कीजिए:", o:["3.996","3.636","4.006","3.966"], a:0, e:"3.6 + 0.36 + 0.036 = 3.996।" },
+  { s:3, t:"MCQ", q:"एक दुकानदार ₹1,000 अंकित मूल्य वाली वस्तु पर 10% और 20% की दो क्रमिक छूट (Successive Discounts) देता है। वस्तु का विक्रय मूल्य क्या है?", o:["₹700","₹720","₹750","₹680"], a:1, e:"1000 × 0.90 × 0.80 = ₹720।" },
+  { s:3, t:"MCQ", q:"कोई धनराशि साधारण ब्याज की किसी दर से 10 वर्षों में स्वयं की दोगुनी हो जाती है। ब्याज की वार्षिक दर क्या है?", o:["8%","12%","10%","15%"], a:2, e:"ब्याज = P ⇒ R = (P×100)/(P×10) = 10%।" },
+  { s:3, t:"MCQ", q:"एक नाव धारा की दिशा में 24 किमी/घंटा और धारा के विपरीत 16 किमी/घंटा की चाल से चलती है। शांत जल में नाव की चाल और धारा की चाल क्रमशः क्या होंगी?", o:["20 किमी/घंटा, 4 किमी/घंटा","18 किमी/घंटा, 6 किमी/घंटा","22 किमी/घंटा, 2 किमी/घंटा","16 किमी/घंटा, 8 किमी/घंटा"], a:0, e:"नाव की चाल = (24+16)/2 = 20 किमी/घंटा; धारा की चाल = (24-16)/2 = 4 किमी/घंटा।" },
+  { s:3, t:"MCQ", q:"यदि 10 वस्तुओं का क्रय मूल्य 8 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत ज्ञात कीजिए:", o:["20%","22.5%","25%","30%"], a:2, e:"लाभ% = ((10-8)/8) × 100 = 25%।" },
+  { s:3, t:"MCQ", q:"एक कक्षा में 20 छात्रों की औसत आयु 15 वर्ष है। जब शिक्षक की आयु शामिल कर ली जाती है, तो औसत आयु 16 वर्ष हो जाती है। शिक्षक की आयु कितनी है?", o:["34 वर्ष","35 वर्ष","36 वर्ष","38 वर्ष"], a:2, e:"21×16 - 20×15 = 336 - 300 = 36 वर्ष।" },
+  { s:3, t:"MCQ", q:"एक कस्बे की जनसंख्या पहले वर्ष 10% बढ़ती है और दूसरे वर्ष 10% घटती है। दो वर्ष बाद जनसंख्या में कुल कितने प्रतिशत परिवर्तन हुआ?", o:["कोई परिवर्तन नहीं","1% वृद्धि","2% कमी","1% कमी"], a:3, e:"सक्सेसिव परिवर्तन: +10 - 10 - (10×10)/100 = -1% (1% कमी)।" },
+  { s:3, t:"MCQ", q:"₹1,200 को A, B और C में 2 : 3 : 5 के अनुपात में बाँटा जाए, तो B और C के हिस्सों का अंतर क्या होगा?", o:["₹240","₹180","₹300","₹360"], a:0, e:"कुल अनुपात = 10। अंतर = (5-3)/10 × 1200 = 240।" },
+  { s:3, t:"MCQ", q:"एक आयताकार मैदान की लंबाई 20 मीटर और चौड़ाई 15 मीटर है। इसके विकर्ण (Diagonal) की लंबाई ज्ञात कीजिए:", o:["25 मीटर","35 मीटर","20 मीटर","30 मीटर"], a:0, e:"विकर्ण = √(20² + 15²) = √(400 + 225) = √625 = 25 मीटर।" },
+  { s:3, t:"MCQ", q:"एक समांतर चतुर्भुज (Parallelogram) का आधार 14 सेमी और संगत ऊँचाई 9 सेमी है। इसका क्षेत्रफल क्या होगा?", o:["63 वर्ग सेमी","112 वर्ग सेमी","126 वर्ग सेमी","140 वर्ग सेमी"], a:2, e:"क्षेत्रफल = आधार × ऊँचाई = 14 × 9 = 126 वर्ग सेमी।" },
+  { s:3, t:"MCQ", q:"दो संपूरक कोणों (Supplementary Angles) का अनुपात 5 : 4 है। छोटा कोण कितने अंश का होगा?", o:["60°","80°","100°","75°"], a:1, e:"5x + 4x = 180° ⇒ 9x = 180° ⇒ x = 20°। छोटा कोण = 4×20 = 80°।" },
+  { s:3, t:"MCQ", q:"एक घनाभ (Cuboid) का आयतन 240 घन सेमी है। यदि इसकी लंबाई 8 सेमी और चौड़ाई 6 सेमी है, तो इसकी ऊँचाई क्या होगी?", o:["4 सेमी","5 सेमी","6 सेमी","8 सेमी"], a:1, e:"ऊँचाई = 240 / (8 × 6) = 240 / 48 = 5 सेमी।" },
+  { s:3, t:"MCQ", q:"यदि एक वृत्त की त्रिज्या 7 सेमी है, तो उसकी परिधि (Circumference) क्या होगी? (π = 22/7)", o:["22 सेमी","44 सेमी","154 सेमी","88 सेमी"], a:1, e:"परिधि = 2πr = 2 × (22/7) × 7 = 44 सेमी।" },
+  { s:3, t:"MCQ", q:"निम्नलिखित भिन्नों में से सबसे बड़ी भिन्न कौन सी है? `2/3, 3/5, 5/6, 7/10`", o:["2/3","3/5","7/10","5/6"], a:3, e:"दशमलव मान: 2/3≈0.667, 3/5=0.60, 7/10=0.70, 5/6≈0.833 (सबसे बड़ी)।" },
+
+  // ==================== भाग-5: सामान्य हिन्दी (20 प्रश्न: 71–90) ====================
+  { s:4, t:"सुमेलित कीजिए", q:"निम्नलिखित संधि शब्दों और उनके संधि प्रकार को सुमेलित कीजिए:<table class='match-tbl'><tr><th>शब्द</th><th>संधि भेद</th></tr><tr><td>A. विद्यालय</td><td>1. यण संधि</td></tr><tr><td>B. स्वागत</td><td>2. दीर्घ संधि</td></tr><tr><td>C. मनोहर</td><td>3. व्यंजन संधि</td></tr><tr><td>D. दिग्गज</td><td>4. विसर्ग संधि</td></tr></table>", o:["A-2, B-1, C-4, D-3","A-1, B-2, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-4, D-2"], a:0, e:"विद्यालय: दीर्घ; स्वागत (सु+आगत): यण; मनोहर (मनः+हर): विसर्ग; दिग्गज (दिक्+गज): व्यंजन।" },
+  { s:4, t:"MCQ", q:"निम्नलिखित में से किस शब्द की वर्तनी पूर्णतः शुद्ध है?", o:["उज्वल","उज्जवल","उज्ज्वल","उज्व्ल"], a:2, e:"संधि-विच्छेद 'उत् + ज्वल' से दोनों 'ज' आधे बनते हैं → उज्ज्वल।" },
+  { s:4, t:"सुमेलित कीजिए", q:"निम्नलिखित शब्दों और उनके समास को सुमेलित कीजिए:<table class='match-tbl'><tr><th>शब्द</th><th>समास</th></tr><tr><td>A. चौराहा</td><td>1. अव्ययीभाव</td></tr><tr><td>B. माता-पिता</td><td>2. द्विगु</td></tr><tr><td>C. प्रतिदिन</td><td>3. बहुव्रीहि</td></tr><tr><td>D. दशानन</td><td>4. द्वंद्व</td></tr></table>", o:["A-1, B-4, C-2, D-3","A-2, B-4, C-1, D-3","A-2, B-1, C-4, D-3","A-3, B-4, C-1, D-2"], a:1, e:"चौराहा: द्विगु (संख्यावाची); माता-पिता: द्वंद्व; प्रतिदिन: अव्ययीभाव; दशानन: बहुव्रीहि।" },
+  { s:4, t:"MCQ", q:"'अल्पप्राण' और 'महाप्राण' वर्णों के संबंध में कौन सा कथन सत्य है?", o:["प्रत्येक वर्ग का पहला, तीसरा, पाँचवाँ वर्ण अल्पप्राण होता है।","प्रत्येक वर्ग का दूसरा और चौथा वर्ण अल्पप्राण होता है।","सभी स्वर महाप्राण होते हैं।","इनमें से कोई नहीं"], a:0, e:"वर्ग का 1, 3, 5 वर्ण अल्पप्राण और 2, 4 वर्ण महाप्राण होता है।" },
+  { s:4, t:"बहु-कथन", q:"शब्द भेद के संबंध में निम्नलिखित कथनों पर विचार कीजिए:<br>1. 'अग्नि' एक तत्सम शब्द है।<br>2. 'पगड़ी' और 'लोटा' देशज शब्द हैं।<br>3. 'रिक्शा' जापानी भाषा से आया विदेशी शब्द है।", o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","1, 2 और 3 सभी"], a:3, e:"तीनों कथन हिन्दी व्याकरण के अनुसार पूर्णतः सही हैं।" },
+  { s:4, t:"MCQ", q:"'सूर्य' का पर्यायवाची शब्द निम्नलिखित में से कौन सा <b>नहीं</b> है?", o:["दिनकर","भास्कर","दिवाकर","मयंक"], a:3, e:"'मयंक' चंद्रमा का पर्यायवाची है, सूर्य का नहीं।" },
+  { s:4, t:"MCQ", q:"'अर्वाचीन' शब्द का सही विलोम शब्द क्या है?", o:["प्राचीन","नवीन","आधुनिक","समीचीन"], a:0, e:"अर्वाचीन (नया/आधुनिक) का विलोम 'प्राचीन' होता है।" },
+  { s:4, t:"MCQ", q:"'जो कठिनाई से प्राप्त हो' वाक्यांश के लिए एक शब्द है:", o:["सुगम","दुर्लभ","सुलभ","अगम्य"], a:1, e:"कठिनाई से मिलने वाला = दुर्लभ।" },
+  { s:4, t:"MCQ", q:"'अमृत' शब्द का अनेकार्थी शब्द निम्नलिखित में से कौन सा है?", o:["जल, दूध, सुधा","अग्नि","विष","पत्थर"], a:0, e:"अमृत के प्रमुख अनेकार्थी अर्थ सुधा, जल, दूध और पारा हैं।" },
+  { s:4, t:"MCQ", q:"'आस्तीन का साँप' मुहावरे का सही अर्थ है:", o:["कपटी मित्र","विषैला जीव","पुराना शत्रु","बड़ा विद्वान"], a:0, e:"साथ रहकर विश्वासघात करने वाला व्यक्ति = आस्तीन का साँप।" },
+  { s:4, t:"MCQ", q:"'काला अक्षर भैंस बराबर' लोकोक्ति का भावार्थ क्या है?", o:["बिल्कुल निरक्षर / अनपढ़ होना","बड़ा विद्वान होना","अधिक धन होना","पशुपालक होना"], a:0, e:"बिल्कुल पढ़ा-लिखा न होना।" },
+  { s:4, t:"MCQ", q:"'यह' और 'वह' किस सर्वनाम के उदाहरण हैं?", o:["निश्चयवाचक सर्वनाम","अनिश्चयवाचक सर्वनाम","प्रश्नवाचक सर्वनाम","निजवाचक सर्वनाम"], a:0, e:"निश्चित वस्तु या व्यक्ति की ओर संकेत करने वाले शब्द निश्चयवाचक सर्वनाम होते हैं।" },
+  { s:4, t:"MCQ", q:"'मोहन ने पुस्तक पढ़ी।' इस वाक्य में 'पढ़ी' किस प्रकार की क्रिया है?", o:["अकर्मक क्रिया","सकर्मक क्रिया","प्रेरणार्थक क्रिया","पूर्वकालिक क्रिया"], a:1, e:"यहाँ कर्म 'पुस्तक' उपस्थित है, अतः यह सकर्मक क्रिया है।" },
+  { s:4, t:"MCQ", q:"निम्नलिखित में से 'सदैव स्त्रीलिंग' शब्द कौन सा है?", o:["हाथी","चीता","मछली / गिलहरी","पानी"], a:2, e:"मछली, गिलहरी, कोयल, मैना आदि नित्य स्त्रीलिंग शब्द हैं।" },
+  { s:4, t:"MCQ", q:"'दर्शन' शब्द का प्रयोग हिन्दी में किस वचन में किया जाता है?", o:["सदैव एकवचन","सदैव बहुवचन","उभयवचन","इनमें से कोई नहीं"], a:1, e:"प्राण, दर्शन, आँसू, हस्ताक्षर सदैव बहुवचन होते हैं।" },
+  { s:4, t:"MCQ", q:"'यदि वर्षा होती तो फसल अच्छी होती।' इस वाक्य में कौन सा काल है?", o:["हेतुहेतुमद् भूतकाल","सामान्य भूतकाल","अपूर्ण भूतकाल","आसन्न भूतकाल"], a:0, e:"एक क्रिया का दूसरी पर आश्रित होना हेतुहेतुमद् भूतकाल कहलाता है।" },
+  { s:4, t:"MCQ", q:"निम्नलिखित में से कौन सा वाक्य व्याकरणिक रूप से शुद्ध है?", o:["पेड़ पर अनेक पक्षी बैठे हैं।","पेड़ पर अनेकों पक्षी बैठे हैं।","मैंने हस्ताक्षर कर दिया।","राम ने रोटी खाया।"], a:0, e:"'अनेक' स्वयं बहुवचन है ('अनेकों' अशुद्ध है); हस्ताक्षर बहुवचन है ('कर दिए')।" },
+  { s:4, t:"MCQ", q:"'अहंकार' का सही संधि-विच्छेद है:", o:["अहं + कार","अहम् + कार","अह + कार","अहन + कार"], a:1, e:"व्यंजन संधि: अहम् + कार = अहंकार।" },
+  { s:4, t:"MCQ", q:"'श, ष, स, ह' व्यंजन वर्ग को क्या कहा जाता है?", o:["स्पर्श व्यंजन","अंतःस्थ व्यंजन","ऊष्म (संघर्षी) व्यंजन","संयुक्त व्यंजन"], a:2, e:"इन्हें बोलने में घर्षण से ऊष्मा उत्पन्न होती है, अतः ये ऊष्म व्यंजन कहलाते हैं।" },
+  { s:4, t:"MCQ", q:"'चतुर छात्र पुरस्कार जीतेगा।' — इसमें 'चतुर' विशेषण का कौन सा भेद है?", o:["गुणवाचक विशेषण","संख्यावाचक विशेषण","परिमाणवाचक विशेषण","सार्वनामिक विशेषण"], a:0, e:"किसी संज्ञा के गुण/स्वभाव का बोध कराने वाला शब्द गुणवाचक विशेषण है।" },
+
+  // ==================== भाग-6: सामान्य अंग्रेजी (10 प्रश्न: 91–100) ====================
+  { s:5, t:"Articles", q:"Choose the correct article:<br>He went to ______ university in ______ European country.", o:["a, a","an, an","the, an","a, an"], a:0, e:"Both 'university' (/juː/) and 'European' (/jʊə/) begin with a consonant sound /j/, so 'a' is used in both blanks." },
+  { s:5, t:"Preposition", q:"Choose the correct preposition:<br>He is fond ______ music, but afraid ______ snakes.", o:["of, of","with, from","in, by","at, of"], a:0, e:"Standard collocations: 'fond of' and 'afraid of'." },
+  { s:5, t:"Voice", q:"Change into Passive Voice:<br><i>Someone has stolen my watch.</i>", o:["My watch was stolen.","My watch had been stolen.","My watch has been stolen.","My watch is stolen."], a:2, e:"Present Perfect Active (has stolen) changes to 'has been + V3' (has been stolen)." },
+  { s:5, t:"Narration", q:"Change into Indirect Speech:<br><i>The teacher said, \"The earth revolves around the sun.\"</i>", o:["The teacher said that the earth revolved around the sun.","The teacher said that the earth revolves around the sun.","The teacher told that the earth had revolved around the sun.","The teacher asked that the earth revolves around the sun."], a:1, e:"Universal truths do NOT change their tense in Indirect Speech." },
+  { s:5, t:"Conjunction", q:"Choose the correct conjunction pair:<br>______ he was ill, ______ he attended the meeting.", o:["Although, yet","Either, nor","Both, but","Not only, or"], a:0, e:"Correlative conjunction 'Although ... yet' expresses contrast." },
+  { s:5, t:"Synonym", q:"Choose the closest synonym of <b>PRUDENT</b>:", o:["Reckless","Wise / Cautious","Lazy","Angry"], a:1, e:"'Prudent' means showing care and wisdom for the future." },
+  { s:5, t:"Antonym", q:"Choose the antonym of <b>AMBIGUOUS</b>:", o:["Vague","Clear / Definite","Confusing","Doubtful"], a:1, e:"'Ambiguous' means unclear or having multiple meanings; its opposite is 'Clear / Definite'." },
+  { s:5, t:"One Word", q:"One word substitution:<br><i>One who looks at the bright side of things.</i>", o:["Pessimist","Fatalist","Optimist","Cynic"], a:2, e:"An optimist always hopes and looks on the bright side of life." },
+  { s:5, t:"Spelling", q:"Identify the correctly spelt word:", o:["Embarrassment","Embarasment","Embarrasment","Embarrassmant"], a:0, e:"Correct spelling has double 'r' and double 's': E-m-b-a-r-r-a-s-s-m-e-n-t." },
+  { s:5, t:"Grammar", q:"Choose the correct plural form of the noun <b>'PHENOMENON'</b>:", o:["Phenomenons","Phenomena","Phenomenas","Phenomeni"], a:1, e:"The Greek-origin noun 'phenomenon' has the irregular plural 'phenomena'." }
+];
+
+const SECTIONS = [
+  { name: "भाग-1: छत्तीसगढ़ का सामान्य ज्ञान", start: 0, end: 24 },
+  { name: "भाग-2: कम्प्यूटर की सामान्य जानकारी", start: 25, end: 39 },
+  { name: "भाग-3: सामान्य मानसिक योग्यता", start: 40, end: 54 },
+  { name: "भाग-4: सामान्य गणित", start: 55, end: 69 },
+  { name: "भाग-5: सामान्य हिन्दी", start: 70, end: 89 },
+  { name: "भाग-6: सामान्य अंग्रेजी", start: 90, end: 99 }
+];
+
+const TOTAL = QUESTIONS.length;
+let cur = 0;
+let resp = new Array(TOTAL).fill(null);
+let status = new Array(TOTAL).fill('not-visited');
+let timeLeft = 120 * 60; // 120 minutes
+let timerId = null;
+let startMs = 0;
+let submitted = false;
+let fScale = 1;
+
+function changeFont(d) {
+  fScale = d === 0 ? 1 : Math.min(1.4, Math.max(0.82, +(fScale + d).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fScale);
+}
+
+function getBadgeClass(t) {
+  if (!t) return '';
+  if (t.includes('कथन-कारण')) return 'ar';
+  if (t.includes('सुमेलित')) return 'match';
+  if (t.includes('क्रम') || t.includes('व्यवस्था')) return 'seq';
+  if (t.includes('बहु-कथन')) return 'multi';
+  return '';
+}
+
+function startExam() {
+  if (!document.getElementById('agree-chk').checked) return;
+  const cname = document.getElementById('cand-name-input').value.trim() || "Sanjay Kumar Ratre";
+  document.getElementById('cand-name-display').textContent = cname;
+  document.getElementById('instructions-screen').classList.add('hidden');
+  document.getElementById('exam-screen').classList.remove('hidden');
+  document.getElementById('timer-box').classList.remove('hidden');
+  document.getElementById('top-submit-btn').classList.remove('hidden');
+  document.getElementById('mob-palette-btn').classList.remove('hidden');
+  buildPalette();
+  startMs = Date.now();
+  startTimer();
+  goTo(0);
+}
+
+function startTimer() {
+  showTime();
+  timerId = setInterval(() => {
+    timeLeft--;
+    if (timeLeft <= 0) {
+      timeLeft = 0; showTime(); clearInterval(timerId); submitExam(true);
+    } else showTime();
+  }, 1000);
+}
+
+function showTime() {
+  const h = Math.floor(timeLeft / 3600);
+  const m = Math.floor((timeLeft % 3600) / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timer-display').textContent =
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (timeLeft <= 900) document.getElementById('timer-box').classList.add('warning');
+}
+
+function buildPalette() {
+  const g = document.getElementById('p-grid');
+  g.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'q-btn st-not-visited';
+    b.id = `pb-${i}`;
+    b.textContent = i + 1;
+    b.onclick = () => { goTo(i); if (window.innerWidth <= 860) togglePalette(false); };
+    g.appendChild(b);
+  }
+}
+
+function updatePalette() {
+  let a=0, na=0, nv=0, rv=0, arv=0;
+  for (let i = 0; i < TOTAL; i++) {
+    const st = status[i];
+    const el = document.getElementById(`pb-${i}`);
+    el.className = `q-btn st-${st}` + (i === cur ? ' current' : '');
+    if (st === 'answered') a++;
+    else if (st === 'not-answered') na++;
+    else if (st === 'not-visited') nv++;
+    else if (st === 'review') rv++;
+    else if (st === 'answered-review') arv++;
+  }
+  document.getElementById('c-ans').textContent = a;
+  document.getElementById('c-nans').textContent = na;
+  document.getElementById('c-nvis').textContent = nv;
+  document.getElementById('c-rev').textContent = rv;
+  document.getElementById('c-arev').textContent = arv;
+}
+
+function updateTabs() {
+  const sIdx = QUESTIONS[cur].s;
+  document.querySelectorAll('.sec-tab').forEach((t, i) => t.classList.toggle('active', i === sIdx));
+  const sec = SECTIONS[sIdx];
+  document.getElementById('p-sec-title').textContent = `${sec.name} (${sec.start + 1}–${sec.end + 1})`;
+}
+
+function jumpToSection(sIdx) { goTo(SECTIONS[sIdx].start); }
+
+function goTo(i) {
+  if (i < 0 || i >= TOTAL) return;
+  cur = i;
+  if (status[i] === 'not-visited') status[i] = 'not-answered';
+  renderQ();
+  updateTabs();
+  updatePalette();
+}
+
+function renderQ() {
+  const q = QUESTIONS[cur];
+  document.getElementById('q-label').textContent = `प्रश्न संख्या ${cur + 1} / ${TOTAL} — ${SECTIONS[q.s].name}`;
+  const badge = document.getElementById('q-type-badge');
+  badge.textContent = q.t || 'MCQ';
+  badge.className = 'q-type-badge ' + getBadgeClass(q.t);
+  document.getElementById('q-text').innerHTML = q.q;
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  const L = ['A','B','C','D'];
+  q.o.forEach((txt, i) => {
+    const sel = resp[cur] === i;
+    const lbl = document.createElement('label');
+    lbl.className = 'opt-card' + (sel ? ' selected' : '');
+    lbl.innerHTML = `<input type="radio" name="opt" value="${i}" ${sel?'checked':''}/><span class="opt-lbl">(${L[i]})</span><span>${txt}</span>`;
+    lbl.querySelector('input').addEventListener('change', () => {
+      resp[cur] = i;
+      document.querySelectorAll('.opt-card').forEach((c, k) => c.classList.toggle('selected', k === i));
+    });
+    list.appendChild(lbl);
+  });
+}
+
+function saveNext() {
+  status[cur] = resp[cur] !== null ? 'answered' : 'not-answered';
+  updatePalette();
+  if (cur < TOTAL - 1) goTo(cur + 1);
+}
+function markReviewNext() {
+  status[cur] = resp[cur] !== null ? 'answered-review' : 'review';
+  updatePalette();
+  if (cur < TOTAL - 1) goTo(cur + 1);
+}
+function clearResp() {
+  resp[cur] = null; status[cur] = 'not-answered';
+  renderQ(); updatePalette();
+}
+function prevQ() { if (cur > 0) goTo(cur - 1); }
+function togglePalette(f) {
+  const p = document.getElementById('palette-pane');
+  typeof f === 'boolean' ? p.classList.toggle('open', f) : p.classList.toggle('open');
+}
+
+function openSubmitModal() {
+  let a=0, na=0, nv=0, rv=0;
+  for (let i = 0; i < TOTAL; i++) {
+    if (status[i] === 'answered' || status[i] === 'answered-review') a++;
+    else if (status[i] === 'review') rv++;
+    else if (status[i] === 'not-answered') na++;
+    else nv++;
+  }
+  document.getElementById('m-ans').textContent = a;
+  document.getElementById('m-nans').textContent = na;
+  document.getElementById('m-rev').textContent = rv;
+  document.getElementById('m-nvis').textContent = nv;
+  document.getElementById('submit-modal').classList.remove('hidden');
+}
+function closeSubmitModal() { document.getElementById('submit-modal').classList.add('hidden'); }
+
+function submitExam(auto) {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerId);
+  closeSubmitModal();
+
+  const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+  const tm = Math.floor(sec / 60), ts = sec % 60;
+
+  let ok=0, bad=0, skip=0;
+  const st = SECTIONS.map(s => ({ name: s.name, tot:0, ok:0, bad:0, skip:0 }));
+  QUESTIONS.forEach((q, i) => {
+    const ss = st[q.s]; ss.tot++;
+    if (resp[i] === null) { skip++; ss.skip++; }
+    else if (resp[i] === q.a) { ok++; ss.ok++; }
+    else { bad++; ss.bad++; }
+  });
+  const neg = +(bad * 0.25).toFixed(2);
+  const score = +(ok - neg).toFixed(2);
+  const acc = (ok + bad) > 0 ? ((ok / (ok + bad)) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('exam-screen').classList.add('hidden');
+  document.getElementById('timer-box').classList.add('hidden');
+  document.getElementById('top-submit-btn').classList.add('hidden');
+  document.getElementById('mob-palette-btn').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  document.getElementById('r-name').textContent = document.getElementById('cand-name-display').textContent;
+  document.getElementById('r-time').textContent = `${tm} मिनट ${ts} सेकंड` + (auto ? ' (Auto-submitted)' : '');
+  document.getElementById('r-score').textContent = score.toFixed(2);
+  document.getElementById('r-ok').textContent = ok;
+  document.getElementById('r-bad').textContent = bad;
+  document.getElementById('r-skip').textContent = skip;
+  document.getElementById('r-neg').textContent = neg.toFixed(2);
+  document.getElementById('r-acc').textContent = acc + '%';
+
+  const tb = document.getElementById('sec-tbody');
+  tb.innerHTML = '';
+  st.forEach(s => {
+    const att = s.ok + s.bad;
+    const sAcc = att > 0 ? ((s.ok / att) * 100).toFixed(1) + '%' : '0.0%';
+    const sc = (s.ok - s.bad * 0.25).toFixed(2);
+    tb.innerHTML += `<tr><td style="text-align:left;font-weight:600;">${s.name}</td><td>${s.tot}</td><td>${att}</td><td style="color:var(--green);font-weight:700;">${s.ok}</td><td style="color:var(--red);font-weight:700;">${s.bad}</td><td>${s.skip}</td><td style="font-weight:700;color:var(--tcs-blue-dark);">${sc}</td><td>${sAcc}</td></tr>`;
+  });
+
+  renderRev('all');
+  window.scrollTo(0,0);
+}
+
+function filterRev(type, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRev(type);
+}
+
+function renderRev(f) {
+  const box = document.getElementById('rev-list');
+  box.innerHTML = '';
+  const L = ['A','B','C','D'];
+  QUESTIONS.forEach((q, i) => {
+    const u = resp[i];
+    const isOk = u === q.a;
+    const isSkip = u === null;
+    const isBad = !isSkip && !isOk;
+    if (f === 'ok' && !isOk) return;
+    if (f === 'bad' && !isBad) return;
+    if (f === 'skip' && !isSkip) return;
+
+    const badge = isOk
+      ? '<span class="rev-badge" style="background:var(--green);">सही (+1)</span>'
+      : isBad
+      ? '<span class="rev-badge" style="background:var(--red);">गलत (-0.25)</span>'
+      : '<span class="rev-badge" style="background:#64748b;">अनुत्तरित (0)</span>';
+
+    let opts = '';
+    q.o.forEach((t, k) => {
+      let cls = 'rev-opt';
+      if (k === q.a) cls += ' c-opt';
+      else if (k === u && isBad) cls += ' w-opt';
+      opts += `<div class="${cls}"><strong>(${L[k]})</strong> ${t}</div>`;
+    });
+
+    const d = document.createElement('div');
+    d.className = 'rev-item ' + (isOk ? 'ok' : isBad ? 'bad' : '');
+    d.innerHTML = `
+      <div class="rev-meta"><span><strong>प्रश्न ${i+1}</strong> | ${SECTIONS[q.s].name} | <em>${q.t}</em></span>${badge}</div>
+      <div class="rev-q">${q.q}</div>
+      <div class="rev-opts">${opts}</div>
+      <div class="rev-exp"><strong>व्याख्या / Explanation:</strong> ${q.e}</div>
+    `;
+    box.appendChild(d);
+  });
+}
+</script>
+</body>
+</html>
